@@ -1,0 +1,28 @@
+pipeline{
+    agent any
+    tools {
+        maven 'mymaven'
+    }
+    Stages{
+        Stage('clone code'){
+             steps{
+                  git 'https://github.com/naveenht2023/JenkinsDemo-CI-Pipeline'
+             }
+        }
+         Stage('review code'){
+             steps{
+                  sh 'pmd:pmd'
+             }
+        }
+        Stage('complie code'){
+             steps{
+                  sh 'mvn compile'
+             }
+        }
+         Stage('package code'){
+             steps{
+                  sh 'mvn package'
+             }
+        }
+    }
+}
